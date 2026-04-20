@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FocusGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=DM+Sans&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <span class="logo-dot"></span>
+    <span>FOCUSGUARD</span>
+  </div>
+  <div class="controls">
+    <label>SERVER</label>
+    <input id="srvUrl" value="http://localhost:5050"/>
+    <button id="connBtn">Connect</button>
+    <span id="stLbl" class="status-off">Offline</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="stats-row">
+    <div class="stat-card blue">
+      <div class="stat-label">Total Agents</div>
+      <div class="stat-val" id="stTotal">—</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Online</div>
+      <div class="stat-val" id="stOnline">—</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Warnings Today</div>
+      <div class="stat-val" id="stWarns">—</div>
+    </div>
+    <div class="stat-card gray">
+      <div class="stat-label">Offline</div>
+      <div class="stat-val" id="stOffline">—</div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Machines</h3>
+        <div class="tabs">
+          <button class="tab active" onclick="setFilter('all', this)">All</button>
+          <button class="tab" onclick="setFilter('warning', this)">Warnings</button>
+          <button class="tab" onclick="setFilter('ok', this)">OK</button>
+          <button class="tab" onclick="setFilter('offline', this)">Offline</button>
+        </div>
+      </div>
+      <div id="agBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Event Log</h3>
+        <span id="evTitle" class="ev-agent">— select a machine —</span>
+      </div>
+      <div id="evBox"></div>
+    </div>
+
+  </div>
+</main>
+
+<div id="pop" class="popup hidden">
+  <div class="pop-inner">
+    <div class="pop-icon">⚠</div>
+    <div class="pop-title" id="popTitle">Off-task Alert</div>
+    <img id="popImg" src="" alt="screenshot" style="display:none; max-width:100%; border-radius:6px; margin-bottom:12px;"/>
+    <p id="popTxt"></p>
+    <button onclick="hdPop()">Dismiss</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
